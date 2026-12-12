@@ -3193,7 +3193,7 @@ async function callClaudeForAnswers(inputText) {
       'anthropic-dangerous-direct-browser-access': 'true'
     },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-6',
+      model: 'claude-sonnet-5-5',
       max_tokens: 2000,
       messages: [{
         role: 'user',
@@ -3248,7 +3248,7 @@ ${inputText}
     throw new Error(err.error?.message || 'APIエラー');
   }
   const data = await res.json();
-  const text = data.content?.[0]?.text || '';
+  const text = (data.content || []).find(c => c.type === 'text')?.text || '';
   console.log('Claude raw response:', text);
   // ```json...``` ブロックを優先して抽出、なければ [ ] で抜き出す
   let clean = '';
