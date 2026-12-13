@@ -3642,7 +3642,7 @@ function showQuestionList(initialFilter) {
       groups[key].items.push(q);
     });
     const hasFilter = gradeFilter || unitFilter || keyword;
-    return Object.values(groups).sort((a,b) => (a.grade||0)-(b.grade||0) || (a.unitType||'tan').localeCompare(b.unitType||'tan') || getUnitOrderValue(a.unit, a.unitType||'tan')-getUnitOrderValue(b.unit, b.unitType||'tan')).map(g => {
+    return Object.values(groups).sort((a,b) => (a.grade||0)-(b.grade||0) || (b.unitType||'tan').localeCompare(a.unitType||'tan') || ((a.unitType||'tan')==='gak' ? 1 : -1) * (getUnitOrderValue(a.unit, a.unitType||'tan')-getUnitOrderValue(b.unit, b.unitType||'tan'))).map(g => {
       const isOpen = hasFilter || Object.keys(groups).length === 1;
       const groupId = `qgroup_${g.grade}_${g.unit}`;
       const rows = g.items.map(q => `
